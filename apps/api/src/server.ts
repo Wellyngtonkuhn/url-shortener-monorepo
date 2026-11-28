@@ -5,7 +5,7 @@ const app = Fastify({
 });
 
 app.get("/health", async () => {
-  return { status: "ok", timestamp: new Date().toISOString() };
+  return { status: "OK", timestamp: new Date().toISOString() };
 });
 
 const start = async () => {
