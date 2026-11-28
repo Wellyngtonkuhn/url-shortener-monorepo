@@ -11,6 +11,9 @@ on:
       - develop
       - main
 
+env:
+  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before || github.sha) }}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -21,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -33,9 +36,9 @@ jobs:
 
       - name: Run typecheck
         run: pnpm turbo typecheck --affected
-      
+
       - name: Run format check
-        run: pnpm format:check --affected
+        run: pnpm turbo format:check --affected
 
       - name: Run build
         run: pnpm turbo build --affected
