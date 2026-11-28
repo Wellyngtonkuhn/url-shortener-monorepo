@@ -1,0 +1,41 @@
+name: CI - Checks & Build
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - develop
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node dependencies
+        uses: ./.github/actions/setup-node-dependencies
+
+      - name: Run lint
+        run: pnpm turbo lint --affected
+
+      - name: Run typecheck
+        run: pnpm turbo typecheck --affected
+      
+      - name: Run format check
+        run: pnpm format:check --affected
+
+      - name: Run build
+        run: pnpm turbo build --affected
