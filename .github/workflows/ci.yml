@@ -83,3 +83,6 @@ jobs:
           tags: |
             ghcr.io/${{ steps.owner.outputs.value }}/url-shortener-api:latest
             ghcr.io/${{ steps.owner.outputs.value }}/url-shortener-api:${{ github.sha }}
+      
+      - name: Trigger Render deploy
+        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
