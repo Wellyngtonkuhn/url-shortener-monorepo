@@ -1,9 +1,13 @@
 import { FastifyInstance } from "fastify";
-import cors from '@fastify/cors'
+import cors from "@fastify/cors";
 import { appDeps } from "../../../shared/container/singletons";
 
 export async function registerCorsPlugin(app: FastifyInstance) {
-  const allowedOrigins = appDeps.env.CORS_ORIGINS ? appDeps.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean) : [];
+  const allowedOrigins = appDeps.env.CORS_ORIGINS
+    ? appDeps.env.CORS_ORIGINS.split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+    : [];
 
   await app.register(cors, {
     origin: (origin, cb) => {
@@ -13,7 +17,7 @@ export async function registerCorsPlugin(app: FastifyInstance) {
         return;
       }
 
-      if (appDeps.env.NODE_ENV !== 'production') {
+      if (appDeps.env.NODE_ENV !== "production") {
         cb(null, true);
         return;
       }
@@ -23,9 +27,9 @@ export async function registerCorsPlugin(app: FastifyInstance) {
         return;
       }
 
-      cb(new Error('Origem não permitida pelo CORS'), false);
+      cb(new Error("Origem não permitida pelo CORS"), false);
     },
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     credentials: true,
   });
 }

@@ -1,10 +1,10 @@
-import { appDeps } from './shared/container/singletons';
-import { buildHttpDriver } from './drivers/http/app';
+import { appDeps } from "./shared/container/singletons";
+import { buildHttpDriver } from "./drivers/http/app";
 
 async function bootstrap() {
   const { env, pgPool } = appDeps;
 
-  await pgPool.query('SELECT 1');
+  await pgPool.query("SELECT 1");
 
   // if (!redisClient.isOpen) {
   //   await redisClient.connect();
@@ -14,10 +14,10 @@ async function bootstrap() {
 
   await app.listen({
     port: env.PORT,
-    host: '0.0.0.0',
+    host: "0.0.0.0",
   });
 
-  console.log(">>> Aplicação iniciada e pronta para receber requisições")
+  console.log(">>> Aplicação iniciada e pronta para receber requisições");
 
   let shuttingDown = false;
 
@@ -25,7 +25,7 @@ async function bootstrap() {
     if (shuttingDown) return;
     shuttingDown = true;
 
-    app.log.info({ signal }, 'Encerrando aplicação...');
+    app.log.info({ signal }, "Encerrando aplicação...");
 
     await app.close();
     // if (redisClient.isOpen) {
@@ -36,11 +36,11 @@ async function bootstrap() {
     process.exit(0);
   };
 
-  process.on('SIGINT', () => void shutdown('SIGINT'));
-  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
 }
 
 bootstrap().catch((err) => {
-  console.error('Falha ao iniciar o servidor:', err);
+  console.error("Falha ao iniciar o servidor:", err);
   process.exit(1);
 });

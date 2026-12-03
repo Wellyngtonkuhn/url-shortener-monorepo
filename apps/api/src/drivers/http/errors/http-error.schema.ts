@@ -8,7 +8,7 @@ export const validationDetailSchema = z.object({
 
 export const httpErrorSchema = z.object({
   statusCode: z.number(),
-  
+
   error: z.object({
     code: z.string(),
     message: z.string(),

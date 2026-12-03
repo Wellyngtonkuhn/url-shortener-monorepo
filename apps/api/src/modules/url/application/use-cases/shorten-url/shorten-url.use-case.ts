@@ -1,8 +1,6 @@
-
-
 export class ShortenUrlUseCase {
-  constructor(){}
-  async execute(){
-    return 'hellow world!'
+  constructor() {}
+  async execute() {
+    return "hellow world!";
   }
 }

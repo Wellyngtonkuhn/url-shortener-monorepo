@@ -1,7 +1,7 @@
-import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { env } from '../config/env';
-import { Pool } from 'pg';
+import "dotenv/config";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { env } from "../config/env";
+import { Pool } from "pg";
 
 export const pgPool = new Pool({
   connectionString: env.DATABASE_URL,
@@ -10,8 +10,8 @@ export const pgPool = new Pool({
   connectionTimeoutMillis: 3_000,
 });
 
-pgPool.on('error', (err) => {
-  console.error('>>> Erro na pool de conexões', err)
+pgPool.on("error", (err) => {
+  console.error(">>> Erro na pool de conexões", err);
   process.exit(-1);
 });
 

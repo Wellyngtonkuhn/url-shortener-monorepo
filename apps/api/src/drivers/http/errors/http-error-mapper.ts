@@ -1,6 +1,6 @@
-import { DomainError } from '../../../shared/errors/domain-error';
-import type { HttpErrorResponse } from './http-error-response';
-import { isRateLimitError } from './is-rate-limit-error';
+import { DomainError } from "../../../shared/errors/domain-error";
+import type { HttpErrorResponse } from "./http-error-response";
+import { isRateLimitError } from "./is-rate-limit-error";
 
 interface FastifyValidationItem {
   instancePath?: string;
@@ -18,18 +18,29 @@ export function mapErrorToHttp(error: unknown): HttpErrorResponse {
     return {
       statusCode: error.statusCode,
       error: {
-          statusCode: error.statusCode,
-          error: {
-            code: error.code,
-            message: error.message,
-          }
+        statusCode: error.statusCode,
+        error: {
+          code: error.code,
+          message: error.message,
         },
+      },
     };
   }
 
-  if (typeof error === "object" && error !== null && "code" in error && error.code === "FST_ERR_VALIDATION") {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "FST_ERR_VALIDATION"
+  ) {
     const validation = error as FastifyValidationErrorLike;
-    const details = Array.isArray(validation.validation) ? validation.validation.map((err) => ({field: (err.instancePath ?? '').replace(/^\//, ''), message: err.message ?? 'Invalid value', code: err.keyword ?? 'validation'})) : [];
+    const details = Array.isArray(validation.validation)
+      ? validation.validation.map((err) => ({
+          field: (err.instancePath ?? "").replace(/^\//, ""),
+          message: err.message ?? "Invalid value",
+          code: err.keyword ?? "validation",
+        }))
+      : [];
     return {
       statusCode: 400,
       error: {
@@ -37,28 +48,28 @@ export function mapErrorToHttp(error: unknown): HttpErrorResponse {
         error: {
           code: "VALIDATION_ERROR",
           message: "Validation failed",
-          details
-        }
+          details,
+        },
       },
     };
   }
 
   if (isRateLimitError(error)) {
     const message =
-      typeof error.error?.message === 'string'
+      typeof error.error?.message === "string"
         ? error.error.message
-        : typeof error.message === 'string'
+        : typeof error.message === "string"
           ? error.message
-          : 'Limite de requisições excedido.';
+          : "Limite de requisições excedido.";
 
     return {
       statusCode: 429,
       error: {
-      statusCode: 429,
+        statusCode: 429,
         error: {
-          code: 'TOO_MANY_REQUESTS',
+          code: "TOO_MANY_REQUESTS",
           message,
-        }
+        },
       },
     };
   }
@@ -71,6 +82,6 @@ export function mapErrorToHttp(error: unknown): HttpErrorResponse {
         code: "INTERNAL_SERVER_ERROR",
         message: "Internal server error",
       },
-    }
+    },
   };
 }
