@@ -1,5 +1,6 @@
 import { DomainError } from '../../../shared/errors/domain-error';
 import type { HttpErrorResponse } from './http-error-response';
+import { isRateLimitError } from './is-rate-limit-error';
 
 export function mapErrorToHttp(error: unknown): HttpErrorResponse {
   if (error instanceof DomainError) {
@@ -15,7 +16,7 @@ export function mapErrorToHttp(error: unknown): HttpErrorResponse {
     };
   }
 
-    if (typeof error === "object" && error !== null && "code" in error && error.code === "FST_ERR_VALIDATION") {
+  if (typeof error === "object" && error !== null && "code" in error && error.code === "FST_ERR_VALIDATION") {
     const validation = error as any;
     return {
       statusCode: 400,
@@ -33,6 +34,26 @@ export function mapErrorToHttp(error: unknown): HttpErrorResponse {
       },
     };
   }
+
+  if (isRateLimitError(error)) {
+  const message =
+    typeof error.error?.message === 'string'
+      ? error.error.message
+      : typeof error.message === 'string'
+        ? error.message
+        : 'Limite de requisições excedido.';
+
+  return {
+    statusCode: 429,
+    error: {
+    statusCode: 429,
+      error: {
+        code: 'TOO_MANY_REQUESTS',
+        message,
+      }
+    },
+  };
+}
 
   return {
     statusCode: 500,
