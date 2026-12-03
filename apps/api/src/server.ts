@@ -1,8 +1,8 @@
-import { singletons } from './shared/container/singletons';
+import { appDeps } from './shared/container/singletons';
 import { buildHttpDriver } from './drivers/http/app';
 
 async function bootstrap() {
-  const { env, pgPool } = singletons;
+  const { env, pgPool } = appDeps;
 
   await pgPool.query('SELECT 1');
 

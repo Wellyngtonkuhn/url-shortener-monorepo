@@ -3,11 +3,11 @@ import { pgPool, db } from '../database/pg-pool';
 // import { redisClient } from '../infrastructure/redis-client';
 import { env } from '../config/env';
 
-export const singletons = {
+export const appDeps = {
   env,
   pgPool,
   db
   // redisClient,
 } as const;
 
-export type AppSingletons = typeof singletons;
+export type AppDeps = typeof appDeps;

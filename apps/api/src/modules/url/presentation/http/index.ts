@@ -1,10 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import { createUrlContainer } from '../../container/url.container.js';
 import { makeShortenUrlRoute } from './shorten-url/shorten-url.route.js';
-import { singletons } from '../../../../shared/container/singletons.js';
+import { appDeps } from '../../../../shared/container/singletons.js';
 
 export async function urlRoutes(app: FastifyInstance) {
-  const { shortenUrlUseCase } = createUrlContainer(singletons);
+  const { shortenUrlUseCase } = createUrlContainer(appDeps);
 
   await app.register(makeShortenUrlRoute(shortenUrlUseCase), { prefix: '/urls' });
 }

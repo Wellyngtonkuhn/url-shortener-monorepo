@@ -1,4 +1,4 @@
-import { AppSingletons } from '../../../shared/container/singletons.js';
+import { AppDeps } from '../../../shared/container/singletons.js';
 import { ShortenUrlUseCase } from '../application/use-cases/shorten-url/shorten-url.use-case.js';
 // import { redisClient } from '../../../shared/infrastructure/redis-client.js';
 // import { PostgresUrlRepository } from '../infra/repositories/postgres-url.repository.js';
@@ -6,7 +6,7 @@ import { ShortenUrlUseCase } from '../application/use-cases/shorten-url/shorten-
 // import { ShortenUrlUseCase } from '../application/use-cases/shorten-url/shorten-url.use-case.js';
 // import { RedirectUrlUseCase } from '../application/use-cases/redirect-url/redirect-url.use-case.js';
 
-export function createUrlContainer(deps: AppSingletons) {
+export function createUrlContainer(deps: AppDeps) {
   // 1. Repositórios (Singletons do módulo)
   // const pgRepository = new PostgresUrlRepository(pgPool);
   // const urlRepository = new CachedUrlRepository(pgRepository, redisClient);
