@@ -1,2 +1,4 @@
 import baseConfig from "./base.mjs";
-export default [...baseConfig];
+export default [
+  ...baseConfig,
+];

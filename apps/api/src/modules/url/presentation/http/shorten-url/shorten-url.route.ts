@@ -5,15 +5,18 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 // import { shortenUrlRouteSchema } from './shorten-url.schema.js';
 
 // export function makeShortenUrlRoute(shortenUrlUseCase: ShortenUrlUseCase) {
-export function makeShortenUrlRoute(shortenUrlUseCase: any) {
+// export function makeShortenUrlRoute(shortenUrlUseCase) {
+export function makeShortenUrlRoute() {
+
   return async function shortenUrlRoute(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().route({
       method: 'POST',
       url: '/',
       // schema: shortenUrlRouteSchema,
       handler: async (request, reply) => {
-        const output = await shortenUrlUseCase.execute(request.body);
-        return reply.status(201).send(output);
+        // const output = await shortenUrlUseCase.execute(request.body);
+        // return reply.status(201).send(output);
+        return reply.status(201).send('Olá');
       },
     });
   };
