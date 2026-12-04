@@ -8,11 +8,11 @@
     "./node": "./node.mjs"
   },
   "peerDependencies": {
-    "eslint": "^10.0.0"
+    "eslint": "^10.16.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
-    "eslint-config-prettier": "^10.0.0",
-    "typescript-eslint": "^8.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint-config-prettier": "^10.1.9",
+    "typescript-eslint": "^8.74.0"
   }
 }
