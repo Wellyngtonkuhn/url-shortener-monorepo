@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "tsc-watch --noEmit --onSuccess \"tsx src/server.ts\"",
-    "build": "tsc",
+    "build": "tsup src/server.ts --format esm --outDir dist --clean",
     "lint": "pnpm exec eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node ../../node_modules/ts7/bin/tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\""
   },
@@ -35,8 +35,8 @@
     "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^0.31.11",
     "tsc-watch": "^7.2.1",
+    "tsup": "^9.0.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.7.0",
     "vitest": "^5.1.2"
   }
 }
