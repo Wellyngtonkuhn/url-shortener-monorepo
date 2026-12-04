@@ -8,8 +8,8 @@
     "build": "tsup src/server.ts --format esm --outDir dist --clean",
     "lint": "pnpm exec eslint .",
     "typecheck": "node ../../node_modules/ts7/bin/tsc --noEmit",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\" \"!.next/**\" \"!dist/**\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\" \"!.next/**\" \"!dist/**\""
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
