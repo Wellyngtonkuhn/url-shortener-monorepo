@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --port 3000",
     "lint": "pnpm exec eslint .",
-    "typecheck": "node ../../node_modules/ts7/bin/tsc --noEmit",
+    "typecheck": "next typegen && node ../../node_modules/ts7/bin/tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\""
   },
