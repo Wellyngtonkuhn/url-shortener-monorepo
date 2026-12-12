@@ -7,7 +7,11 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3333),
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z.string().optional(),
-  // REDIS_URL: z.string().min(1),
+  GOOGLE_CLIENT_ID: z.string(),
+  GOOGLE_REDIRECT_URI: z.url(),
+  AUTHORIZATION_END_POINT: z.url(),
+  UPSTASH_REDIS_REST_URL: z.url(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
   // JWT_SECRET: z.string().min(32),
   // ACCESS_TOKEN_EXPIRES_IN: z.coerce.number().default(15),
   // REFRESH_TOKEN_EXPIRES_IN: z.coerce.number().default(10080)

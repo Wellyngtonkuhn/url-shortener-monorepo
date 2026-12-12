@@ -1,5 +1,6 @@
 import { appDeps } from "./shared/container/singletons";
 import { buildHttpDriver } from "./drivers/http/app";
+import { redis } from "./shared/infrastructure/redis/redis.client";
 
 async function bootstrap() {
   const { env, pgPool } = appDeps;
@@ -9,6 +10,18 @@ async function bootstrap() {
   // if (!redisClient.isOpen) {
   //   await redisClient.connect();
   // }
+
+  async function testRedis() {
+  await redis.set("connection:test", "connected", {
+    ex: 60,
+  })
+
+  const result = await redis.get<string>("connection:test")
+
+  console.log("Redis:", result)
+}
+
+testRedis()
 
   const app = await buildHttpDriver();
 

@@ -7,7 +7,7 @@ export async function registerRateLimitPlugin(app: FastifyInstance) {
 
   await app.register(rateLimit, {
     global: true,
-    max: isProduction ? 5 : 3,
+    max: isProduction ? 100 : 1000,
     timeWindow: "1 minute",
     hook: "onRequest",
     cache: 10000,
