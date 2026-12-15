@@ -14,6 +14,7 @@ interface FastifyValidationErrorLike {
 }
 
 export function mapErrorToHttp(error: unknown): HttpErrorResponse {
+  console.log("error", error)
   if (error instanceof DomainError) {
     return {
       statusCode: error.statusCode,

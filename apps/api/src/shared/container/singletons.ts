@@ -1,4 +1,4 @@
-import { pgPool, db } from "../database/pg-pool";
+import { pgPool, db } from "../infrastructure/database/pg-pool";
 // import { redisClient } from '../infrastructure/redis-client';
 import { env } from "../config/env";
 

@@ -1,4 +1,3 @@
-// src/shared/config/env.ts
 import "dotenv/config";
 import { z } from "zod";
 
@@ -9,6 +8,8 @@ const envSchema = z.object({
   CORS_ORIGINS: z.string().optional(),
   GOOGLE_CLIENT_ID: z.string(),
   GOOGLE_REDIRECT_URI: z.url(),
+  GOOGLE_CLIENT_SECRET: z.string().min(1),
+  GOOGLE_TOKEN_ENDPOINT: z.url(),
   AUTHORIZATION_END_POINT: z.url(),
   UPSTASH_REDIS_REST_URL: z.url(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1),

@@ -1,5 +1,5 @@
 import { pgEnum, pgTable, timestamp, uuid, varchar, unique } from "drizzle-orm/pg-core"
-import { usersTable } from "../../../../../shared/database/schema"
+import { usersTable } from "../../../../../../shared/infrastructure/database/schema"
 
 export const providerEnum = pgEnum("providers", ["GOOGLE", "GITHUB"])
 

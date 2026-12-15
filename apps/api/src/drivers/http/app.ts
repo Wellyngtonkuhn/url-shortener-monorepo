@@ -6,6 +6,7 @@ import {
 } from "fastify-type-provider-zod";
 import { registerPlugins } from "./plugins";
 import { registerAllRoutes } from "./routes";
+import cookie from "@fastify/cookie";
 
 export async function buildHttpDriver() {
   console.log("🚀 Bootstrapping application...");
@@ -18,6 +19,8 @@ export async function buildHttpDriver() {
 
   await registerPlugins(app);
   await registerAllRoutes(app);
+
+  await app.register(cookie);
 
   return app;
 }
