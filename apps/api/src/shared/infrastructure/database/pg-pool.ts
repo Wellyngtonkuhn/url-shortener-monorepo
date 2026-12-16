@@ -2,6 +2,7 @@ import "dotenv/config";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { env } from "../../config/env";
 import { Pool } from "pg";
+import * as schema from "./schema";
 
 export const pgPool = new Pool({
   connectionString: env.DATABASE_URL,
@@ -15,4 +16,5 @@ pgPool.on("error", (err) => {
   process.exit(-1);
 });
 
-export const db = drizzle(pgPool);
+export const db = drizzle(pgPool, { schema });
+export type Database = typeof db;

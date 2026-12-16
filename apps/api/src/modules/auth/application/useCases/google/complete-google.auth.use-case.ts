@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { IdTokenValidatorPort } from "../../ports/id-token-validator.port";
 import { OAuthProviderPort } from "../../ports/oauth-provider.port";
 import { OAuthTransactionRepository } from "../../ports/oauth-transaction.repository";
+import { ResolveExternalIdentityUseCase } from "../resolve-external-identity.use-case";
 
 interface CompleteGoogleAuthInput {
   code: string;
@@ -14,6 +15,7 @@ export class CompleteGoogleAuth{
     private readonly authProvider: OAuthProviderPort,
     private readonly transactionRepository: OAuthTransactionRepository,
     private readonly idTokenValidator: IdTokenValidatorPort,
+    private readonly resolveExternalIdentity: ResolveExternalIdentityUseCase,
   ){} 
 
   async execute({code, state, browserToken }: CompleteGoogleAuthInput){
@@ -38,7 +40,17 @@ export class CompleteGoogleAuth{
 
     const identity = await this.idTokenValidator.validate({ idToken: tokens.idToken, expectedNonce: transaction.nonce });
 
-    return identity;
-  }
+    const result = await this.resolveExternalIdentity.execute({
+      provider: "google",
+      providerAccountId: identity.providerAccountId,
+      email: identity.email,
+      name: identity.name ?? identity.email,
+      image: identity.picture,
+    });
 
+    return {
+      user: result.user,
+      isNewUser: result.isNewUser,
+    };
+  }
 } 
