@@ -3,6 +3,9 @@ import { IdTokenValidatorPort } from "../../ports/id-token-validator.port";
 import { OAuthProviderPort } from "../../ports/oauth-provider.port";
 import { OAuthTransactionRepository } from "../../ports/oauth-transaction.repository";
 import { ResolveExternalIdentityUseCase } from "../resolve-external-identity.use-case";
+import { InvalidOAuthProviderError } from "../../../domain/errors/invalid-oauth-provider.error";
+import { InvalidOauthTransactionError } from "../../../domain/errors/invalid-oauth-transaction.error";
+import { InvalidOauthParamsError } from "../../../domain/errors/invalid-oauth-params.error";
 
 interface CompleteGoogleAuthInput {
   code: string;
@@ -20,7 +23,7 @@ export class CompleteGoogleAuth{
 
   async execute({code, state, browserToken }: CompleteGoogleAuthInput){
     if (!code || !state || !browserToken) {
-      throw new Error("Invalid OAuth callback parameters");
+      throw new InvalidOauthParamsError();
     }
 
     const stateHash = createHash("sha256").update(state).digest("hex");
@@ -29,11 +32,11 @@ export class CompleteGoogleAuth{
     const transaction = await this.transactionRepository.consume(stateHash, browserTokenHash);
 
     if (!transaction) {
-      throw new Error("Invalid or expired OAuth transaction");
+      throw new InvalidOauthTransactionError();
     }
 
     if (transaction.provider !== "google") {
-      throw new Error("Invalid OAuth provider");
+      throw new InvalidOAuthProviderError();
     }
 
     const tokens = await this.authProvider.exchangeCode({ code, codeVerifier: transaction.codeVerifier });
