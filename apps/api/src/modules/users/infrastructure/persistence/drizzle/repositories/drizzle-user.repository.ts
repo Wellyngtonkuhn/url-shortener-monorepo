@@ -1,8 +1,9 @@
 import { eq } from "drizzle-orm"
-import { Database, DrizzleTransaction } from "../../../../../shared/infrastructure/database/pg-pool"
-import { ICreateUserInput, IUser, IUserRepository } from "../../../application/ports/user.repository"
+import { ICreateUserInput, IUser, IUserRepository } from "../../../../application/ports/user.repository"
+import { Database, DrizzleTransaction } from "../../../../../../shared/infrastructure/database/pg-pool"
 import { usersTable } from "../schema/users.schema"
-import { TransactionContext } from "../../../../../shared/application/types/transaction-context"
+import { TransactionContext } from "../../../../../../shared/application/types/transaction-context"
+
 
 export class DrizzelUserRepository implements IUserRepository<DrizzleTransaction> {
   constructor(

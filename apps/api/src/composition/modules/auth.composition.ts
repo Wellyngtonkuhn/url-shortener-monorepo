@@ -1,7 +1,5 @@
 
 import type { UserAuthAccountPort } from "../../modules/auth/application/ports/user-auth.port";
-import { RedisOAuthTransactionRepository } from "../../modules/auth/infrastructure/database/redis/repository/redis-oauth-transaction.repository";
-import { DrizzleExternalAccountRepository } from "../../modules/auth/infrastructure/database/drizzel/repositories/drizzle-external-account.repository";
 import { GoogleOAuthProvider } from "../../modules/auth/infrastructure/oauth/google/google-oauth.provider";
 import { GoogleIdTokenValidator } from "../../modules/auth/infrastructure/oauth/google/google-id-token.validator";
 import { InitiateOAuthUseCase } from "../../modules/auth/application/useCases/google/initiate-google-auth.use-case";
@@ -11,6 +9,8 @@ import { db, type DrizzleTransaction } from "../../shared/infrastructure/databas
 import type { TransactionManagerPort } from "../../shared/application/ports/transaction-manager.port";
 import { redis } from "../../shared/infrastructure/redis/redis.client";
 import { env } from "../../shared/config/env";
+import { RedisOAuthTransactionRepository } from "../../modules/auth/infrastructure/persistence/redis/repository/redis-oauth-transaction.repository";
+import { DrizzleExternalAccountRepository } from "../../modules/auth/infrastructure/persistence/drizzle/repositories/drizzle-external-account.repository";
 
 interface AuthCompositionDependencies {
   userAuth: UserAuthAccountPort<DrizzleTransaction>;

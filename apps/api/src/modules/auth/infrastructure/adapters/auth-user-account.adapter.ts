@@ -1,7 +1,6 @@
-import type { UserAuthAccountPort } from "../../../../modules/auth/application/ports/user-auth.port";
-import type { UsersFacade } from "../../../../modules/users/facades/users.facade";
+import type { UserAuthAccountPort } from "../../application/ports/user-auth.port";
+import type { UsersFacade } from "../../../users/facades/users.facade";
 import type{ DrizzleTransaction } from "../../../../shared/infrastructure/database/pg-pool";
-
 
 export class AuthUserAccountAdapter implements UserAuthAccountPort<DrizzleTransaction> {
   constructor(

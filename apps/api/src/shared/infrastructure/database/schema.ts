@@ -1,3 +1,3 @@
-export * from "../../../modules/users/infrastructure/database/schema/users.schema";
-export * from "../../../modules/sessions/infrastructure/database/schema/sessions.schema";
-export * from "../../../modules/auth/infrastructure/database/drizzel/schema/auth-identities.schema";
+export * from "../../../modules/users/infrastructure/persistence/drizzle/schema/users.schema";
+export * from "../../../modules/sessions/infrastructure/persistence/drizzle/schema/sessions.schema";
+export * from "../../../modules/auth/infrastructure/persistence/drizzle/schema/auth-identities.schema";

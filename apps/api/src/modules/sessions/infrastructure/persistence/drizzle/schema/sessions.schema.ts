@@ -1,6 +1,6 @@
 import { pgTable, uuid, varchar, timestamp, index } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { usersTable } from "../../../../users/infrastructure/database/schema/users.schema";
+import { usersTable } from "../../../../../../shared/infrastructure/database/schema";
 
 export const sessionsTable = pgTable("sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
