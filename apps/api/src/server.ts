@@ -1,12 +1,14 @@
 import { appDeps } from "./shared/container/singletons";
 import { buildHttpDriver } from "./drivers/http/app";
+import { createAppComposition } from "./composition/app.composition";
 
 async function bootstrap() {
   const { env, pgPool } = appDeps;
 
   await pgPool.query("SELECT 1");
+  const composition = createAppComposition();
 
-  const app = await buildHttpDriver();
+  const app = await buildHttpDriver(composition);
 
   await app.listen({
     port: env.PORT,

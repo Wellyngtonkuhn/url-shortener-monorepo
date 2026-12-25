@@ -18,3 +18,6 @@ pgPool.on("error", (err) => {
 
 export const db = drizzle(pgPool, { schema });
 export type Database = typeof db;
+export type DrizzleTransaction = Parameters<
+  Parameters<Database["transaction"]>[0]
+>[0];

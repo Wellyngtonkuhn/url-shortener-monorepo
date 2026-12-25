@@ -1,18 +1,28 @@
-import { FastifyInstance } from "fastify";
+import { FastifyPluginAsync } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { completeGoogleAuth } from "../../../container";
-import { CompleteGoogleAuthSchema } from "./schema";
+import type { CompleteGoogleAuth } from "../../../../../modules/auth/application/useCases/google/complete-google.auth.use-case";
 import { env } from "../../../../../shared/config/env";
+import { CompleteGoogleAuthSchema } from "./schema";
+import { DrizzleTransaction } from "../../../../../shared/infrastructure/database/pg-pool";
 
-export async function GoogleAuthCallback(app: FastifyInstance) {
+interface GoogleAuthCallbackOptions {
+  completeGoogleAuth: CompleteGoogleAuth<DrizzleTransaction>;
+}
+
+export const GoogleAuthCallback: FastifyPluginAsync<GoogleAuthCallbackOptions> = async (app, opts) => {
   app.withTypeProvider<ZodTypeProvider>().route({
     method: "GET",
     url: "/google/callback",
     schema: CompleteGoogleAuthSchema,
+
     handler: async (request, reply) => {
-      const { code, state } = request.query
+      const { code, state } = request.query;
+
       const isProduction = env.NODE_ENV === "production";
-      const cookieName = isProduction ? "__Host-oauth_tx" : "oauth_tx";
+      const cookieName = isProduction
+        ? "__Host-oauth_tx"
+        : "oauth_tx";
+
       const browserToken = request.cookies[cookieName];
 
       if (!browserToken) {
@@ -20,9 +30,13 @@ export async function GoogleAuthCallback(app: FastifyInstance) {
           message: "OAuth browser transaction not found",
         });
       }
-      const output = await completeGoogleAuth.execute({ code, state, browserToken })
 
-    // Temporariamente, apenas para validar o fluxo.
+      const output = await opts.completeGoogleAuth.execute({
+        code,
+        state,
+        browserToken,
+      });
+
       reply.clearCookie(cookieName, {
         path: "/",
       });
@@ -31,6 +45,6 @@ export async function GoogleAuthCallback(app: FastifyInstance) {
         message: "Google authentication successful",
         identity: output,
       });
-    }
-  })
-}
+    },
+  });
+};

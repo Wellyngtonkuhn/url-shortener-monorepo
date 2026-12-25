@@ -1,4 +1,4 @@
-import { UserAccount } from "./user-account.port";
+import { TransactionContext } from "../../../../shared/application/types/transaction-context";
 
 export type AuthProvider = "google" | "github";
 
@@ -15,16 +15,16 @@ export interface FindExternalIdentityInput {
   providerAccountId: string;
 }
 
-export interface RegisterExternalAccountInput {
-  name: string;
+export interface RegisterExternalIdentityInput {
   email: string;
-  image?: string | null;
+  userId: string;
   provider: AuthProvider;
   providerAccountId: string;
 }
 
-export interface ExternalAccountRepository {
+export interface ExternalAccountRepository<TTransaction> {
   findIdentity(input: FindExternalIdentityInput): Promise<ExternalIdentity | null>;
 
-  register(input: RegisterExternalAccountInput): Promise<UserAccount>;
+  registerIdentity(input: RegisterExternalIdentityInput, transaction: TransactionContext<TTransaction>): Promise<ExternalIdentity>;
 }
+

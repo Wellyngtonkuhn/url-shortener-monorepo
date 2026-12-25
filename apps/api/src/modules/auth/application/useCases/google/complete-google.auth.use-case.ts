@@ -13,12 +13,12 @@ interface CompleteGoogleAuthInput {
   browserToken: string;
 }
 
-export class CompleteGoogleAuth{
+export class CompleteGoogleAuth<TTransaction> {
   constructor(
     private readonly authProvider: OAuthProviderPort,
     private readonly transactionRepository: OAuthTransactionRepository,
     private readonly idTokenValidator: IdTokenValidatorPort,
-    private readonly resolveExternalIdentity: ResolveExternalIdentityUseCase,
+    private readonly resolveExternalIdentity: ResolveExternalIdentityUseCase<TTransaction>,
   ){} 
 
   async execute({code, state, browserToken }: CompleteGoogleAuthInput){
